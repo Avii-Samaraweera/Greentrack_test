@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenTrack - My Account</title>
+    <link rel="stylesheet" href="css/account.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="https://img.icons8.com/color/48/leaf.png" alt="Leaf Logo" class="custom-icon icon-logo">
+            <span>GreenTrack</span>
+        </a>
+
+        <button id="menu-btn" aria-label="Menu">
+            <img src="https://img.icons8.com/ios-filled/50/285A48/menu--v1.png" alt="Menu" class="custom-icon icon-md">
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+            <li><a href="calc.html">Calculator</a></li>
+            <li><a href="account.html" class="active">Account</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Resident Portal</h1>
+        <p class="subtext" id="header-subtext">Login or register to manage your household details.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Authentication Container (Login / Register) -->
+        <div class="card" id="auth-container">
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Login</button>
+                <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Sign Up</button>
+            </div>
+
+            <div id="login-error" class="error-msg">Invalid NIC or Password. Please try again.</div>
+            <div id="register-error" class="error-msg"></div>
+            <div id="register-success" class="error-msg"
+                style="color: #28a745; background: rgba(40, 167, 69, 0.1); border-left-color: #28a745;">Registration
+                successful! You can now log in.</div>
+
+            <!-- Login Form -->
+            <form id="form-login" class="form-section active" novalidate>
+                <div class="form-group">
+                    <label for="login-nic">National Identity Card (NIC)</label>
+                    <input type="text" id="login-nic" placeholder="e.g. 19901234567V">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="submit-btn">Login to Account</button>
+
+                <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: #aaa;">
+                    Demo Account -> NIC: <strong>123456789V</strong> | Pass: <strong>password</strong>
+                </p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="form-register" class="form-section" novalidate>
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-address">Home Address</label>
+                    <textarea id="reg-address" rows="2" placeholder="House No, Street name"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-state">State / Region</label>
+                    <select id="reg-state">
+                        <option value="">-- Select Your State --</option>
+                        <option value="Modaravana">Modaravana</option>
+                        <option value="Higure Ara">Higure Ara</option>
+                        <option value="Yodagama">Yodagama</option>
+                        <option value="Embilipitiya Newtown">Embilipitiya Newtown</option>
+                        <option value="Embilipitiya Pallegama">Embilipitiya Pallegama</option>
+                        <option value="Kalagedi Ara">Kalagedi Ara</option>
+                        <option value="Halmillaketiya">Halmillaketiya</option>
+                        <option value="Moraketiya">Moraketiya</option>
+                    </select>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="reg-adults">Adults in Household</label>
+                        <input type="number" id="reg-adults" placeholder="e.g. 2">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-children">Children</label>
+                        <input type="number" id="reg-children" placeholder="e.g. 2">
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="reg-phone1">Phone Number 1</label>
+                        <input type="tel" id="reg-phone1" placeholder="07XXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone2">Phone Number 2 (Optional)</label>
+                        <input type="tel" id="reg-phone2" placeholder="07XXXXXXXX">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" placeholder="example@email.com">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="reg-nic">NIC Number</label>
+                        <input type="text" id="reg-nic" placeholder="e.g. 19901234567V">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" placeholder="Create a password">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Register Household</button>
+            </form>
+
+        </div>
+
+        <!-- Profile Container (Hidden until logged in) -->
+        <div class="card" id="profile-section">
+
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img src="https://img.icons8.com/color/48/user-male-circle--v1.png" alt="User" class="icon-lg">
+                </div>
+                <div class="profile-title">
+                    <h2 id="disp-name">User Name</h2>
+                    <p id="disp-state">State Name</p>
+                </div>
+            </div>
+
+            <!-- Detail Grid -->
+            <div class="profile-grid">
+                <div class="profile-detail">
+                    <label>NIC Number</label>
+                    <p id="disp-nic">-</p>
+                </div>
+                <div class="profile-detail">
+                    <label>Email Address</label>
+                    <p id="disp-email">-</p>
+                </div>
+                <div class="profile-detail">
+                    <label>Primary Phone</label>
+                    <p id="disp-phone1">-</p>
+                </div>
+                <div class="profile-detail">
+                    <label>Secondary Phone</label>
+                    <p id="disp-phone2">N/A</p>
+                </div>
+                <div class="profile-detail">
+                    <label>Household Address</label>
+                    <p id="disp-address">-</p>
+                </div>
+                <div class="profile-detail">
+                    <label>Family Members</label>
+                    <p id="disp-family">-</p>
+                </div>
+            </div>
+
+            <!-- New Tracker Section -->
+            <div class="tracker-section">
+                <h3><img src="https://img.icons8.com/color/48/combo-chart--v1.png" alt="Chart"
+                        class="custom-icon icon-md"> Monthly Waste Tracker</h3>
+                <div class="tracker-grid">
+                    <div class="tracker-card">
+                        <h4>Organic Given</h4>
+                        <div class="stat" id="track-organic">0 kg</div>
+                    </div>
+                    <div class="tracker-card">
+                        <h4>Non-Organic Given</h4>
+                        <div class="stat" id="track-nonorganic">0 kg</div>
+                    </div>
+                    <div class="tracker-card">
+                        <h4>Collections Attended</h4>
+                        <div class="stat" id="track-collections">0 / 8</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="submit-btn btn-logout" id="btn-logout">Log Out securely</button>
+
+        </div>
+
+    </main>
+
+    <div class="fab-container">
+        <div class="fab-actions" id="fab-actions">
+            <button class="fab-btn secondary-fab" id="call-btn" title="Call Us">
+                <img src="https://img.icons8.com/color/48/phone.png" alt="Call" class="custom-icon icon-sm">
+            </button>
+            <button class="fab-btn secondary-fab" id="message-btn" title="Send Emergency Message">
+                <img src="https://img.icons8.com/color/48/filled-message.png" alt="Message" class="custom-icon icon-sm">
+            </button>
+        </div>
+        <button class="fab-btn main-fab" id="report-btn" title="Report Issue">
+            <img src="https://img.icons8.com/color/48/siren.png" alt="Report" class="custom-icon icon-md">
+        </button>
+    </div>
+
+    <div class="modal-overlay" id="report-modal">
+        <div class="modal-content" id="modal-content">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <div id="form-container">
+                <h3
+                    style="color: #ff6b6b; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.4rem;">
+                    <img src="https://img.icons8.com/color/48/siren.png" alt="Siren" class="custom-icon icon-md">
+                    Emergency Report
+                </h3>
+                <form id="report-form">
+                    <div class="model-form-group">
+                        <label for="report-type">What is the issue?</label>
+                        <select id="report-type" required>
+                            <option value="">-- Select an issue --</option>
+                            <option value="missed">Garbage truck missed our collection</option>
+                            <option value="outofschedule">Request an out-of-schedule collection</option>
+                        </select>
+                    </div>
+                    <div class="model-form-group">
+                        <label for="address">Your Full Address:</label>
+                        <textarea id="address" rows="4" placeholder="Enter your full address so we can locate you..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Embilipitiya Municipal Council. All rights reserved.</p>
+        <p>Website Designed & Developed by <span>Aveezone</span></p>
+    </footer>
+    <script src="js/account.js"></script>
+
+</body>
+
+</html>

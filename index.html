@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenTrack - Community Recycling Portal</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#home" class="logo">
+            <img src="https://img.icons8.com/color/48/leaf.png" alt="Leaf Logo" class="custom-icon icon-logo">
+            <span>GreenTrack</span>
+        </a>
+
+        <button id="menu-btn" aria-label="Menu">
+            <img src="https://img.icons8.com/ios-filled/50/285A48/menu--v1.png" alt="Menu" class="custom-icon icon-md">
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+            <li><a href="calc.html">Calculator</a></li>
+            <li><a href="account.html">Account</a></li>
+        </ul>
+    </nav>
+
+    <main id="home">
+        <header>
+            <h1>Welcome to GreenTrack</h1>
+            <p>Your official portal for community recycling and sustainable waste management.</p>
+            <p class="subtext">An initiative by the <strong>Embilipitiya Municipal Council</strong></p>
+        </header>
+
+        <div class="container">
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=600&q=80" alt="Community working together" class="img-card">
+                    <h3>Our Mission</h3>
+                    <p>To implement highly sustainable waste management practices in Embilipitiya, reducing environmental impact and promoting a cleaner, greener community.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Beautiful pristine nature" class="img-card">
+                    <h3>Our Vision</h3>
+                    <p>A zero-waste Embilipitiya where every citizen actively participates in recycling, preserving our natural beauty for future generations.</p>
+                </div>
+            </div>
+
+            <h2>The Importance of Recycling</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&w=600&q=80" alt="Lush green nature" class="img-card">
+                    <h3>Protects Environment</h3>
+                    <p>Recycling drastically reduces the need for extracting raw materials, which in turn reduces massive air and water pollution.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?auto=format&fit=crop&w=600&q=80" alt="Recycling bins" class="img-card">
+                    <h3>Reduces Landfill Waste</h3>
+                    <p>By sorting our garbage properly at home, we rapidly decrease the amount of toxic waste overflowing into local landfills.</p>
+                </div>
+            </div>
+
+            <h2>Laws, Rules & Regulations</h2>
+            <div class="card">
+                <ul>
+                    <li><img src="https://img.icons8.com/color/48/checked--v1.png" alt="Check" class="custom-icon icon-sm"> <div><strong>Mandatory Segregation:</strong> Separate waste into biodegradable, recyclable, and non-recyclable bins.</div></li>
+                    <li><img src="https://img.icons8.com/color/48/checked--v1.png" alt="Check" class="custom-icon icon-sm"> <div><strong>Designated Times:</strong> Waste must only be placed outside during scheduled collection hours.</div></li>
+                    <li><img src="https://img.icons8.com/color/48/cancel--v1.png" alt="Ban" class="custom-icon icon-sm"> <div><strong>No Open Burning:</strong> Burning plastics, rubber, or waste in open air is strictly prohibited.</div></li>
+                    <li><img src="https://img.icons8.com/color/48/cancel--v1.png" alt="Ban" class="custom-icon icon-sm"> <div><strong>No Illegal Dumping:</strong> Dumping waste in public spaces or waterways is a severe offense.</div></li>
+                </ul>
+
+                <div class="alert">
+                    <h3><img src="https://img.icons8.com/color/48/error--v1.png" alt="Warning" class="custom-icon icon-md"> Punishments & Penalties</h3>
+                    <p class="alert-text">Failure to comply will result in strict penalties enforced by the Council:</p>
+                    <ul class="alert-list">
+                        <li class="alert-text">First offense: <strong>Fine of Rs. 5,000</strong>.</li>
+                        <li class="alert-text">Repeated offenses: <strong>Fines up to Rs. 25,000</strong>.</li>
+                        <li class="alert-text">Non-segregated waste will <strong>NOT</strong> be collected.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="fab-container">
+        <div class="fab-actions" id="fab-actions">
+            <button class="fab-btn secondary-fab" id="call-btn" title="Call Us">
+                <img src="https://img.icons8.com/color/48/phone.png" alt="Call" class="custom-icon icon-sm">
+            </button>
+            <button class="fab-btn secondary-fab" id="message-btn" title="Send Emergency Message">
+                <img src="https://img.icons8.com/color/48/filled-message.png" alt="Message" class="custom-icon icon-sm">
+            </button>
+        </div>
+        <button class="fab-btn main-fab" id="report-btn" title="Report Issue">
+            <img src="https://img.icons8.com/color/48/siren.png" alt="Report" class="custom-icon icon-md">
+        </button>
+    </div>
+
+    <div class="modal-overlay" id="report-modal">
+        <div class="modal-content" id="modal-content">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <div id="form-container">
+                <h3 style="color: #ff6b6b; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.4rem;">
+                    <img src="https://img.icons8.com/color/48/siren.png" alt="Siren" class="custom-icon icon-md"> Emergency Report
+                </h3>
+                <form id="report-form">
+                    <div class="form-group">
+                        <label for="report-type">What is the issue?</label>
+                        <select id="report-type" required>
+                            <option value="">-- Select an issue --</option>
+                            <option value="missed">Garbage truck missed our collection</option>
+                            <option value="outofschedule">Request an out-of-schedule collection</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Your Full Address:</label>
+                        <textarea id="address" rows="4" placeholder="Enter your full address so we can locate you..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Embilipitiya Municipal Council. All rights reserved.</p>
+        <p>Website Designed & Developed by <span>Aveezone</span></p>
+    </footer>
+
+    <script src="js/index.js"></script>
+</body>
+</html>

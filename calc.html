@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenTrack - Impact Calculator</title>
+    <link rel="stylesheet" href="css/calc.css">
+
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="https://img.icons8.com/color/48/leaf.png" alt="Leaf Logo" class="custom-icon icon-logo">
+            <span>GreenTrack</span>
+        </a>
+
+        <button id="menu-btn" aria-label="Menu">
+            <img src="https://img.icons8.com/ios-filled/50/285A48/menu--v1.png" alt="Menu" class="custom-icon icon-md">
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+            <li><a href="calc.html" class="active">Calculator</a></li>
+            <li><a href="schedule.html">Account</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Impact Calculator</h1>
+        <p>Enter your weekly or monthly recycled waste to discover your environmental impact.</p>
+        <p class="subtext">Watch your positive contribution grow in real-time!</p>
+    </header>
+
+    <main class="container">
+        <div class="calc-layout">
+            
+            <!-- Input Section -->
+            <div class="card">
+                <h2><img src="https://img.icons8.com/color/48/sorting-answers.png" class="custom-icon icon-md" alt="Scale"> Your Waste Logs</h2>
+                
+                <form id="calc-form">
+                    <div class="form-group">
+                        <label for="plastic">
+                            <img src="https://img.icons8.com/color/48/plastic.png" class="custom-icon icon-md" alt="Plastic"> Plastics
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="plastic" min="0" step="0.1" value="0"> kg
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paper">
+                            <img src="https://img.icons8.com/color/48/paper-waste.png" class="custom-icon icon-md" alt="Paper"> Paper & Cardboard
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="paper" min="0" step="0.1" value="0"> kg
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="glass">
+                            <img src="https://img.icons8.com/color/48/fragile.png" class="custom-icon icon-md" alt="Glass"> Glass
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="glass" min="0" step="0.1" value="0"> kg
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="metal">
+                            <img src="https://img.icons8.com/color/48/tin-can.png" class="custom-icon icon-md" alt="Metal"> Metal & Cans
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="metal" min="0" step="0.1" value="0"> kg
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="organic">
+                            <img src="https://img.icons8.com/color/48/apple.png" class="custom-icon icon-md" alt="Organic"> Organic (Compost)
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="organic" min="0" step="0.1" value="0"> kg
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-reset" id="reset-btn">Reset Values</button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card">
+                <h2><img src="https://img.icons8.com/color/48/globe-earth.png" class="custom-icon icon-md" alt="Earth"> Environmental Impact</h2>
+                
+                <div class="results-grid">
+                    <div class="stat-box">
+                        <img src="https://img.icons8.com/color/48/co2.png" class="custom-icon icon-lg" alt="CO2">
+                        <div class="stat-value" id="res-co2">0.0</div>
+                        <div class="stat-label">kg CO₂ Prevented</div>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <img src="https://img.icons8.com/color/48/water.png" class="custom-icon icon-lg" alt="Water">
+                        <div class="stat-value" id="res-water">0</div>
+                        <div class="stat-label">Liters of Water Saved</div>
+                    </div>
+
+                    <div class="stat-box">
+                        <img src="https://img.icons8.com/color/48/lightning-bolt.png" class="custom-icon icon-lg" alt="Energy">
+                        <div class="stat-value" id="res-energy">0.0</div>
+                        <div class="stat-label">kWh Energy Saved</div>
+                    </div>
+
+                    <div class="stat-box">
+                        <img src="https://img.icons8.com/color/48/deciduous-tree.png" class="custom-icon icon-lg" alt="Trees">
+                        <div class="stat-value" id="res-trees">0.0</div>
+                        <div class="stat-label">Trees Saved</div>
+                    </div>
+                </div>
+
+                <!-- AI Feedback Box -->
+                <div class="feedback-box">
+                    <h3><img src="https://img.icons8.com/color/48/idea.png" class="custom-icon icon-md" alt="Idea"> Smart Insights</h3>
+                    <p class="feedback-text" id="feedback-main">Enter your recycled amounts to get personalized feedback and tips!</p>
+                    <ul class="suggestion-list" id="suggestion-list">
+                        <!-- Dynamic tips will appear here -->
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="fab-container">
+        <div class="fab-actions" id="fab-actions">
+            <button class="fab-btn secondary-fab" id="call-btn" title="Call Us">
+                <img src="https://img.icons8.com/color/48/phone.png" alt="Call" class="custom-icon icon-sm">
+            </button>
+            <button class="fab-btn secondary-fab" id="message-btn" title="Send Emergency Message">
+                <img src="https://img.icons8.com/color/48/filled-message.png" alt="Message" class="custom-icon icon-sm">
+            </button>
+        </div>
+        <button class="fab-btn main-fab" id="report-btn" title="Report Issue">
+            <img src="https://img.icons8.com/color/48/siren.png" alt="Report" class="custom-icon icon-md">
+        </button>
+    </div>
+
+    <div class="modal-overlay" id="report-modal">
+        <div class="modal-content" id="modal-content">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <div id="form-container">
+                <h3 style="color: #ff6b6b; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.4rem;">
+                    <img src="https://img.icons8.com/color/48/siren.png" alt="Siren" class="custom-icon icon-md"> Emergency Report
+                </h3>
+                <form id="report-form">
+                    <div class="model-form-group">
+                        <label for="report-type">What is the issue?</label>
+                        <select id="report-type" required>
+                            <option value="">-- Select an issue --</option>
+                            <option value="missed">Garbage truck missed our collection</option>
+                            <option value="outofschedule">Request an out-of-schedule collection</option>
+                        </select>
+                    </div>
+                    <div class="model-form-group">
+                        <label for="address">Your Full Address:</label>
+                        <textarea id="address" rows="4" placeholder="Enter your full address so we can locate you..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Embilipitiya Municipal Council. All rights reserved.</p>
+        <p>Website Designed & Developed by <span>Aveezone</span></p>
+    </footer>
+    <script src="js/calc.js"></script>
+</body>
+</html>
